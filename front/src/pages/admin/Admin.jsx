@@ -1,10 +1,9 @@
 import { Link } from 'react-router'
-import { AdminNav } from '../../components/AdminNav'
+import { AdminShell } from '../../components/AdminNav'
 
 export const Admin = () => {
   return (
-    <section className="admin">
-      <AdminNav />
+    <AdminShell>
       <h1 className="admin_title">Administración de ALBOOM</h1>
       <div className="admin_access">
         <Link className="admin_access_card" to="/admin/usuarios">
@@ -20,6 +19,6 @@ export const Admin = () => {
           <p>Consultar, editar y eliminar álbumes.</p>
         </Link>
       </div>
-    </section>
+    </AdminShell>
   )
 }

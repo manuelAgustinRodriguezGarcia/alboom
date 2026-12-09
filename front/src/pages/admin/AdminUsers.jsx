@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { AdminNav } from '../../components/AdminNav'
+import { AdminShell } from '../../components/AdminNav'
 import { deleteUser, getUsers } from '../../services/users.service'
 
 function etiquetaRol(rol) {
@@ -41,8 +41,7 @@ export const AdminUsers = () => {
   }
 
   return (
-    <section className="admin">
-      <AdminNav />
+    <AdminShell>
       <h1 className="admin_title">Usuarios</h1>
       {loading && <p className="admin_state">Cargando...</p>}
       {error && <p className="admin_error">{error}</p>}
@@ -76,6 +75,6 @@ export const AdminUsers = () => {
           </table>
         </div>
       )}
-    </section>
+    </AdminShell>
   )
 }

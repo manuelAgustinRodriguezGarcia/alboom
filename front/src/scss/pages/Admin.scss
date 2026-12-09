@@ -1,6 +1,9 @@
 @use '../base/utilities' as *;
 
 .admin {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -8,20 +11,56 @@
 
   &_nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-bottom: 28px;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 8px;
+    position: sticky;
+    top: 96px;
+    width: 200px;
+    padding: 12px;
+    background: $blanco;
+    border: 2px solid $negro;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 $negro;
 
     a {
+      padding: 10px 12px;
       color: $negro;
       font-size: 16px;
       font-weight: 700;
-      border-bottom: 2px solid transparent;
+      border: 2px solid transparent;
+      border-radius: 6px;
+
+      &:hover {
+        border-color: $negro;
+      }
 
       &.active {
-        border-bottom-color: $negro;
+        background: $amarillo;
+        border-color: $negro;
+      }
+
+      &:last-child {
+        position: relative;
+        margin-top: 16px;
+        font-weight: 500;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: -10px;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: $negro;
+        }
       }
     }
+  }
+
+  &_main {
+    flex: 1;
+    min-width: 0;
   }
 
   &_title {
@@ -186,6 +225,20 @@
 }
 
 @media (max-width: 768px) {
+  .admin {
+    flex-direction: column;
+    align-items: stretch;
+
+    &_nav {
+      position: static;
+      width: 100%;
+    }
+
+    &_main {
+      width: 100%;
+    }
+  }
+
   .admin_access {
     grid-template-columns: minmax(0, 1fr);
   }

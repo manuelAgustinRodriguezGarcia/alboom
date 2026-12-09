@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { AdminNav } from '../../components/AdminNav'
+import { AdminShell } from '../../components/AdminNav'
 import { deleteArtist, getArtists } from '../../services/artists.service'
 
 export const AdminArtists = () => {
@@ -33,8 +33,7 @@ export const AdminArtists = () => {
   }
 
   return (
-    <section className="admin">
-      <AdminNav />
+    <AdminShell>
       <h1 className="admin_title">Artistas</h1>
       {loading && <p className="admin_state">Cargando...</p>}
       {error && <p className="admin_error">{error}</p>}
@@ -67,6 +66,6 @@ export const AdminArtists = () => {
           </table>
         </div>
       )}
-    </section>
+    </AdminShell>
   )
 }

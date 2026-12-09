@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { AdminNav } from '../../components/AdminNav'
+import { AdminShell } from '../../components/AdminNav'
 import { deleteAlbum, getAlbums } from '../../services/albums.service'
 
 export const AdminAlbums = () => {
@@ -33,8 +33,7 @@ export const AdminAlbums = () => {
   }
 
   return (
-    <section className="admin">
-      <AdminNav />
+    <AdminShell>
       <h1 className="admin_title">Álbumes</h1>
       {loading && <p className="admin_state">Cargando...</p>}
       {error && <p className="admin_error">{error}</p>}
@@ -69,6 +68,6 @@ export const AdminAlbums = () => {
           </table>
         </div>
       )}
-    </section>
+    </AdminShell>
   )
 }

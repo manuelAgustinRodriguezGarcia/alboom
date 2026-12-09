@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { AdminNav } from '../../components/AdminNav'
+import { AdminShell } from '../../components/AdminNav'
 import { AlbumCard } from '../../components/AlbumCard'
 import { ArtistCard } from '../../components/ArtistCard'
 import { getAlbums } from '../../services/albums.service'
@@ -72,8 +72,7 @@ export const AdminUserDetail = () => {
   }
 
   return (
-    <section className="admin">
-      <AdminNav />
+    <AdminShell>
       <Link className="admin_back" to="/admin/usuarios">Volver a usuarios</Link>
       <h1 className="admin_title">Detalle de usuario</h1>
       {loading && <p className="admin_state">Cargando...</p>}
@@ -150,6 +149,6 @@ export const AdminUserDetail = () => {
         </>
       )}
       {error && <p className="admin_error">{error}</p>}
-    </section>
+    </AdminShell>
   )
 }

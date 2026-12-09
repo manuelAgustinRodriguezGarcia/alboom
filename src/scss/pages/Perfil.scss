@@ -1,0 +1,92 @@
+@use '../base/utilities' as *;
+
+.perfil {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+
+  &_title {
+    font-size: 40px;
+    font-weight: 700;
+  }
+
+  &_subtitle {
+    margin-bottom: 16px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  &_datos,
+  &_bloque {
+    margin-top: 40px;
+  }
+
+  &_card {
+    max-width: 560px;
+    padding: 24px;
+    background: $blanco;
+    border: 2px solid $negro;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 $negro;
+  }
+
+  &_text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+    color: $negro;
+    font-size: 18px;
+    font-weight: 500;
+
+    span {
+      color: $texto;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  &_edit {
+    margin-top: 24px;
+  }
+
+  &_form {
+    max-width: 560px;
+  }
+
+  &_form_actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  &_state {
+    margin-top: 12px;
+    color: $texto;
+    font-weight: 500;
+  }
+
+  &_error {
+    margin-top: 12px;
+    color: $error;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 480px) {
+  .perfil {
+    padding: 92px 16px 48px;
+
+    &_title {
+      font-size: 32px;
+    }
+
+    &_subtitle {
+      font-size: 24px;
+    }
+  }
+}

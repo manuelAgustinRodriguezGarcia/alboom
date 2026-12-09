@@ -1,0 +1,16 @@
+@use './base/reset';
+@use './base/utilities';
+@use './components/Navbar';
+@use './components/AlbumCard';
+@use './components/ArtistCard';
+@use './components/Button';
+@use './components/Form';
+@use './pages/Home';
+@use './pages/Artist';
+@use './pages/ArtistForm';
+@use './pages/Album';
+@use './pages/AlbumForm';
+@use './pages/Login';
+@use './pages/Register';
+@use './pages/Perfil';
+@use './pages/Admin';

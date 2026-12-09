@@ -1,0 +1,36 @@
+@use '../base/utilities' as *;
+
+.form {
+  @include d-flex-col;
+  gap: 16px;
+  padding: 24px;
+  background: $blanco;
+  border: 2px solid $negro;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 $negro;
+
+  &_label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &_input {
+    width: 100%;
+    padding: 12px;
+    background: $blanco;
+    color: $negro;
+    border: 2px solid $negro;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: box-shadow $motion;
+
+    &::placeholder {
+      color: $texto;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 3px 3px 0 $negro;
+    }
+  }
+}

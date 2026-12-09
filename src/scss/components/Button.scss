@@ -1,0 +1,41 @@
+@use '../base/utilities' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: $amarillo;
+  color: $negro;
+  border: 2px solid $negro;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 $negro;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform $motion, box-shadow $motion, background-color $motion;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 $negro;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $negro;
+    outline-offset: 3px;
+  }
+
+  &_dark {
+    background: $negro;
+    color: $amarillo;
+  }
+
+  &_secondary {
+    background: $blanco;
+  }
+
+  &_delete {
+    background: $error;
+    color: $blanco;
+  }
+}

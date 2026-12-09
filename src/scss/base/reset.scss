@@ -1,0 +1,38 @@
+@use './utilities' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: $fondo;
+  color: $negro;
+  min-height: 100vh;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+}
+
+a {
+  color: $negro;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

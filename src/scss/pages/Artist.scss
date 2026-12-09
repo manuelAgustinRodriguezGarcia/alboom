@@ -1,0 +1,161 @@
+@use '../base/utilities' as *;
+
+.artist {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+
+  &_back {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-weight: 700;
+    border-bottom: 2px solid $negro;
+  }
+
+  &_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  &_image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    background: $blanco;
+    border: 2px solid $negro;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 $negro;
+  }
+
+  &_info {
+    @include d-flex-col;
+    gap: 8px;
+    margin-top: 20px;
+
+    &_name {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    &_country {
+      color: $texto;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    &_title {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    &_description {
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  &_albums {
+    min-width: 0;
+
+    &_title {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    &_divider {
+      height: 0;
+      border: none;
+      border-top: 2px solid $negro;
+      margin: 16px 0 24px;
+    }
+
+    &_empty {
+      color: $texto;
+      font-weight: 500;
+    }
+
+    &_add {
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    .albums_list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &_credit {
+    margin-top: 28px;
+    color: $texto;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: right;
+
+    strong {
+      color: $negro;
+      font-weight: 700;
+    }
+  }
+
+  &_state,
+  &_error {
+    font-weight: 500;
+  }
+
+  &_error {
+    margin-top: 16px;
+    color: $error;
+  }
+}
+
+@media (max-width: 1024px) {
+  .artist_albums .albums_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .artist {
+    &_layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &_image {
+      max-width: 420px;
+    }
+
+    &_info_name {
+      font-size: 32px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .artist {
+    padding: 92px 16px 48px;
+
+    &_actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &_albums .albums_list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

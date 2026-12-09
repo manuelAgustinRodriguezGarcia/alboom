@@ -1,0 +1,206 @@
+@use '../base/utilities' as *;
+
+.admin {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+
+  &_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 28px;
+
+    a {
+      color: $negro;
+      font-size: 16px;
+      font-weight: 700;
+      border-bottom: 2px solid transparent;
+
+      &.active {
+        border-bottom-color: $negro;
+      }
+    }
+  }
+
+  &_title {
+    font-size: 40px;
+    font-weight: 700;
+  }
+
+  &_subtitle {
+    margin-bottom: 16px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  &_back {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: $negro;
+    font-weight: 700;
+    border-bottom: 2px solid $negro;
+  }
+
+  &_access {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  &_access_card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 160px;
+    padding: 24px;
+    background: $blanco;
+    border: 2px solid $negro;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 $negro;
+    color: $negro;
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    p {
+      color: $texto;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    &:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 $negro;
+    }
+  }
+
+  &_bloque {
+    margin-top: 40px;
+  }
+
+  &_card,
+  &_form {
+    max-width: 560px;
+  }
+
+  &_card {
+    padding: 24px;
+    background: $blanco;
+    border: 2px solid $negro;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 $negro;
+  }
+
+  &_text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+    color: $negro;
+    font-size: 18px;
+    font-weight: 500;
+
+    span {
+      color: $texto;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  &_edit {
+    margin-top: 24px;
+  }
+
+  &_form_actions,
+  &_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &_table_wrap {
+    margin-top: 24px;
+    overflow-x: auto;
+  }
+
+  &_table {
+    width: 100%;
+    border-collapse: collapse;
+    background: $blanco;
+    border: 2px solid $negro;
+    box-shadow: 4px 4px 0 $negro;
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 2px solid $negro;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    td {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+
+  &_action {
+    padding: 8px 12px;
+    font-size: 14px;
+    box-shadow: 3px 3px 0 $negro;
+
+    &:hover {
+      box-shadow: 5px 5px 0 $negro;
+    }
+  }
+
+  &_state {
+    margin-top: 12px;
+    color: $texto;
+    font-weight: 500;
+  }
+
+  &_error {
+    margin-top: 12px;
+    color: $error;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin_access {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin {
+    padding: 92px 16px 48px;
+
+    &_title {
+      font-size: 32px;
+    }
+
+    &_subtitle {
+      font-size: 24px;
+    }
+  }
+}
